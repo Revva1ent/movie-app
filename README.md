@@ -1,6 +1,6 @@
 # CineScope
 
-> **Live Demo:** _вставьте сюда ссылку с Vercel_
+> **Live Demo:** [movie-app-rho-flame.vercel.app](https://movie-app-rho-flame.vercel.app/)
 
 Веб-приложение для поиска фильмов и сериалов на базе **OMDb API** с личной библиотекой киномана.
 
