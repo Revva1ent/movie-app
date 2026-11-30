@@ -1,0 +1,176 @@
+.search-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.search-bar__main {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.search-bar__input-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar__icon {
+  position: absolute;
+  left: 16px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-bar__input {
+  width: 100%;
+  height: 50px;
+  padding: 12px 42px 12px 46px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 16px;
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+}
+
+.search-bar__input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-bar__input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.search-bar__clear {
+  position: absolute;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.search-bar__clear:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.search-bar__submit {
+  height: 50px;
+  padding-inline: 24px;
+  border-radius: var(--radius-md);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.search-bar__filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.search-bar__segmented {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  gap: 4px;
+}
+
+.search-bar__segment {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+}
+
+.search-bar__segment:hover {
+  color: var(--text);
+}
+
+.search-bar__segment.is-active {
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-bar__year-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.search-bar__year-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.search-bar__year {
+  width: 112px;
+  height: 36px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .search-bar__main {
+    flex-direction: column;
+  }
+
+  .search-bar__submit {
+    width: 100%;
+    height: 46px;
+  }
+
+  .search-bar__filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-bar__segmented {
+    width: 100%;
+  }
+
+  .search-bar__segment {
+    flex: 1 1 0;
+    text-align: center;
+  }
+
+  .search-bar__year-wrap {
+    justify-content: space-between;
+  }
+
+  .search-bar__year {
+    flex: 1;
+    max-width: 140px;
+  }
+}

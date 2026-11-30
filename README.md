@@ -1,32 +1,40 @@
-# React + TypeScript + Vite
+# CineScope
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+> **Live Demo:** _вставьте сюда ссылку с Vercel_
 
-Currently, two official plugins are available:
+Веб-приложение для поиска фильмов и сериалов на базе **OMDb API** с личной библиотекой киномана.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Стек и архитектура
 
-## React Compiler
+- **Стек**: React 19, TypeScript, Vite 8, React Router 7, OMDb API.
+- **API-слой**: централизованный клиент с отменой устаревших запросов через `AbortController` и переводом ошибок на русский язык.
+- **Состояние в URL**: параметры поиска (`q`, `type`, `y`) и активная вкладка библиотеки синхронизируются через `useSearchParams` — сохраняются при переходах «Назад / Вперёд» и в ссылках.
+- **Локальное хранилище**: библиотека киномана реализована на `useSyncExternalStore` поверх `localStorage` с синхронизацией между вкладками (`storage` event) и миграцией старых данных.
+- **Интерфейс**: кастомная дизайн-система на CSS-переменных без сторонних UI-библиотек — тёмная и светлая темы без мерцания при загрузке, skeleton-состояния, toast-уведомления и адаптивная сетка.
+- **Качество кода**: строгая типизация TypeScript (`tsc -b`) и линтинг `oxlint` без предупреждений и ошибок.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Возможности
 
-## Expanding the Oxlint configuration
+- **Умный каталог и фильтры**: поиск фильмов и сериалов по названию, типу контента (Все / Фильмы / Сериалы) и году выхода, пагинация «Показать ещё» и сохранение параметров в URL.
+- **Стартовый экран и выбор фильма на вечер**: готовые подборки для вдохновения, кнопка «Случайный фильм на вечер» и лента недавно добавленных картин.
+- **Подробная страница фильма**: размытый постер-бэкдроп, рейтинги IMDb, Rotten Tomatoes и Metacritic, награды, сборы, актёры и создатели, ссылка на трейлер на YouTube и кнопка «Поделиться».
+- **Библиотека киномана**: списки «Избранное», «Хочу посмотреть» и «Просмотрено», личная оценка от 1 до 10, текстовые заметки, поиск и сортировка внутри коллекции (всё хранится в `localStorage`).
+- **Тёмная и светлая темы**, адаптивная сетка и toast-уведомления.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Настройка окружения
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Создайте файл `.env.local` в корне проекта `movie-app/` и укажите ваш API-ключ [OMDb API](https://www.omdbapi.com/apikey.aspx):
+
+```env
+VITE_OMDB_APIKEY=ваш_ключ_omdb
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Скрипты
+
+```bash
+npm install      # установка зависимостей
+npm run dev      # запуск dev-сервера
+npm run build    # проверка типов (tsc -b) и production-сборка
+npm run lint     # проверка линтером oxlint
+npm run preview  # предпросмотр собранного проекта
+```

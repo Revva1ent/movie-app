@@ -1,0 +1,76 @@
+.rating-input {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rating-input__stars {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.rating-input__star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    color var(--transition),
+    transform var(--transition),
+    background-color var(--transition);
+}
+
+.rating-input__star:hover {
+  transform: scale(1.16);
+  background: var(--surface-hover);
+}
+
+.rating-input__star.is-filled {
+  color: var(--accent);
+}
+
+.rating-input__value {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.rating-input__value.is-empty {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.rating-input--compact {
+  gap: 6px;
+}
+
+.rating-input--compact .rating-input__stars {
+  gap: 0;
+}
+
+.rating-input--compact .rating-input__star {
+  padding: 2px;
+}
+
+.rating-input--compact .rating-input__value {
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .rating-input--compact .rating-input__star {
+    padding: 1px;
+  }
+
+  .rating-input--compact .rating-input__star svg {
+    width: 12px;
+    height: 12px;
+  }
+}

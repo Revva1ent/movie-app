@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" width="300" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141a26" />
+      <stop offset="100%" stop-color="#0b0e14" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5c518" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#f5c518" stop-opacity="0.1" />
+    </linearGradient>
+  </defs>
+  <rect width="300" height="450" fill="url(#bg)" />
+  <rect x="12" y="12" width="276" height="426" rx="12" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1.5" />
+  <g transform="translate(114, 165)" fill="none" stroke="url(#gold)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="4" y="4" width="64" height="52" rx="6" />
+    <line x1="18" y1="4" x2="18" y2="56" />
+    <line x1="54" y1="4" x2="54" y2="56" />
+    <line x1="4" y1="18" x2="18" y2="18" />
+    <line x1="4" y1="30" x2="18" y2="30" />
+    <line x1="4" y1="42" x2="18" y2="42" />
+    <line x1="54" y1="18" x2="68" y2="18" />
+    <line x1="54" y1="30" x2="68" y2="30" />
+    <line x1="54" y1="42" x2="68" y2="42" />
+    <polygon points="31,22 45,30 31,38" fill="rgba(245,197,24,0.22)" stroke="rgba(245,197,24,0.5)" />
+  </g>
+  <text x="150" y="255" text-anchor="middle" fill="#6f7a8f" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" letter-spacing="0.02em">
+    Нет постера
+  </text>
+</svg>

@@ -1,14 +1,20 @@
-import { Routes, Route } from 'react-router-dom'
-import HomePage from './pages/HomePage'
-import MoviePage from './pages/MoviePage'
-import FavoritesPage from './pages/FavoritesPage'
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { Layout } from './components/Layout'
+import { HomePage } from './pages/HomePage'
+import { LibraryPage } from './pages/LibraryPage'
+import { MoviePage } from './pages/MoviePage'
+import { NotFoundPage } from './pages/NotFoundPage'
 
-function App() {
+export function App() {
   return (
     <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/movie/:id" element={<MoviePage />} />
-      <Route path="/favorite" element={<FavoritesPage />} />
+      <Route element={<Layout />}>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/movie/:id" element={<MoviePage />} />
+        <Route path="/library" element={<LibraryPage />} />
+        <Route path="/favorite" element={<Navigate to="/library?tab=favorite" replace />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
     </Routes>
   )
 }
